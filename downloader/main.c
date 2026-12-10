@@ -175,8 +175,10 @@ if (succesfult != nthreads)
         }
     }
 if (join_fail)
+{
+    printf("pthread joining failed!\n");
     return 1;
-
+}
 close(fd);
 goto cleanup;
 
@@ -194,7 +196,10 @@ join_fail = 1;
     }
 }
 if (join_fail)
+{
+    printf("pthread joining failed!\n");
     return 1;
+}
 
 int download_success = 1;
 
@@ -291,7 +296,10 @@ notlsservresp = notls(&url, &start_time, &end_time, sockfd);
         }
     }
 if (join_fail)
+{
+    printf("pthread joining failed!\n");
     return 1;
+}
 close(fd);
 goto cleanup;
 
@@ -311,7 +319,10 @@ for (int i = 0; i < nthreads; i++)
 }
 
 if (join_fail)
+{
+    printf("pthread joining failed!\n");
     return 1;
+}
 
 int download_success = 1;
 
@@ -348,7 +359,11 @@ if (!download_success)
 
 
 
+
+}
+
 cleanup:
+printf("reached common cleanup\n");
     if (res != NULL)
         freeaddrinfo(res);
 
@@ -361,6 +376,7 @@ cleanup:
     free(httpresponse.location);
     }
 
+
     if (tlsc != NULL)
         SSL_free(tlsc);
 
@@ -371,12 +387,11 @@ cleanup:
         SSL_CTX_free(s);
 free(url.path);
 free(url.hostname);
+free(url.filename);
 free(notlsservresp);
 free(httpresponse.content_range);
-    return exit_status;
-}
-
-
+printf("cleanup finished\n");
+return exit_status;
 
 }
 

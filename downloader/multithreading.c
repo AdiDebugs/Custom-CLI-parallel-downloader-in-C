@@ -50,13 +50,11 @@ sockfd = createsocket(workerinfo->res, workerinfo->ip, sizeof(workerinfo->ip));
   }
 
 
-   char *get_req = "GET %s HTTP/1.1\r\n"
-                    "Host: %s\r\n"
-                    "Range: bytes=%jd-%jd\r\n\r\n";
+    
 
   
   
-int needed = snprintf(NULL, 0, get_req, workerinfo->url->path, workerinfo->url->hostname, (intmax_t)workerinfo->start_offset, (intmax_t)workerinfo->end_offset-1);
+int needed = snprintf(NULL, 0, "GET %s HTTP/1.1\r\nHost: %s\r\nRange: bytes=%jd-%jd\r\n\r\n", workerinfo->url->path, workerinfo->url->hostname, (intmax_t)workerinfo->start_offset, (intmax_t)workerinfo->end_offset-1);
 
 
 
@@ -67,7 +65,7 @@ if(req_buf == NULL)
  printf("error in allocating size for get buffer\n");
  goto cleanup;
 }
-snprintf(req_buf, needed + 1, get_req, workerinfo->url->path, workerinfo->url->hostname, (intmax_t)workerinfo->start_offset, (intmax_t)workerinfo->end_offset-1);
+snprintf(req_buf, needed + 1, "GET %s HTTP/1.1\r\nHost: %s\r\nRange: bytes=%jd-%jd\r\n\r\n", workerinfo->url->path, workerinfo->url->hostname, (intmax_t)workerinfo->start_offset, (intmax_t)workerinfo->end_offset-1);
 
 //sending
 
@@ -281,7 +279,7 @@ if (endoffsetrespo != workerinfo->end_offset - 1)
 }
 
 //write leftover bytes
-if(leftover_bytes>contentlen)
+if(leftover_bytes>(size_t)contentlen)
 {
     printf("too big of a file size\n");
  goto cleanup;
@@ -342,7 +340,7 @@ if (bytes_read == 0)
     printf(" EOF while reading body bytes\n");
     goto cleanup;
 }
-    size_t written_total = 0;
+     written_total = 0;
 
     while (written_total < (size_t)bytes_read)
     {
@@ -415,13 +413,11 @@ int sockfd = -1;
             
         }
 
-   char *get_req = "GET %s HTTP/1.1\r\n"
-                    "Host: %s\r\n"
-                    "Range: bytes=%jd-%jd\r\n\r\n";
+
 
   
   
-int needed = snprintf(NULL, 0, get_req, workerinfo->url->path, workerinfo->url->hostname, (intmax_t)workerinfo->start_offset, (intmax_t)workerinfo->end_offset-1);
+int needed = snprintf(NULL, 0, "GET %s HTTP/1.1\r\nHost: %s\r\nRange: bytes=%jd-%jd\r\n\r\n", workerinfo->url->path, workerinfo->url->hostname, (intmax_t)workerinfo->start_offset, (intmax_t)workerinfo->end_offset-1);
 
 
 
@@ -432,7 +428,7 @@ if(req_buf == NULL)
  printf("error in allocating size for get buffer\n");
  goto cleanup;
 }
-snprintf(req_buf, needed + 1, get_req, workerinfo->url->path, workerinfo->url->hostname, (intmax_t)workerinfo->start_offset, (intmax_t)workerinfo->end_offset-1);
+snprintf(req_buf, needed + 1, "GET %s HTTP/1.1\r\nHost: %s\r\nRange: bytes=%jd-%jd\r\n\r\n", workerinfo->url->path, workerinfo->url->hostname, (intmax_t)workerinfo->start_offset, (intmax_t)workerinfo->end_offset-1);
 
 //sending
 
@@ -653,7 +649,7 @@ if (endoffsetrespo != workerinfo->end_offset - 1)
 }
 
 //write leftover bytes
-if(leftover_bytes>contentlen)
+if(leftover_bytes>(size_t)contentlen)
 {
     printf("too big of a file size\n");
  goto cleanup;
@@ -662,7 +658,7 @@ size_t written_total = 0;
 
 
 
-while (written_total < leftover_bytes)
+while (written_total < (size_t)leftover_bytes)
 {
     ssize_t n = pwrite(workerinfo->output_fd, body_start + written_total, leftover_bytes - written_total, write_offset + written_total);
 
@@ -716,7 +712,7 @@ if (bytes_read <= 0)
     printf("SSL_read failed, SSL error: %d\n", ssl_err);
     goto cleanup;
 }
-    size_t written_total = 0;
+     written_total = 0;
 
     while (written_total < (size_t)bytes_read)
     {

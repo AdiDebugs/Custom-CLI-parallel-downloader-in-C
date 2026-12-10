@@ -59,11 +59,9 @@ int createsocket(struct addrinfo *res, char *ip, size_t ip_len)
 
 char *notls(struct parser *url,struct timespec *start_time,struct timespec *end_time,int sockfd)
 {
-    char *headreq = "HEAD %s HTTP/1.1\r\n"
-                    "Host: %s\r\n"
-                    "Connection: close\r\n\r\n";
 
-    int needed = snprintf(NULL, 0, headreq, url->path, url->hostname);
+
+    int needed = snprintf(NULL, 0, "HEAD %s HTTP/1.1\r\nHost: %s\r\nConnection: close\r\n\r\n", url->path, url->hostname);
 
     if (needed < 0)
         return NULL;
@@ -71,7 +69,7 @@ char *notls(struct parser *url,struct timespec *start_time,struct timespec *end_
     size_t buffer_size = (size_t)needed + 1;
     char buffer[buffer_size];
 
-    snprintf(buffer, buffer_size, headreq, url->path, url->hostname);
+    snprintf(buffer, buffer_size, "HEAD %s HTTP/1.1\r\nHost: %s\r\nConnection: close\r\n\r\n", url->path, url->hostname);
 
     size_t actual_written = 0;
     size_t request_len = strlen(buffer);
